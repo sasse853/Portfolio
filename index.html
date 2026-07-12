@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elisée Mahoussi SASSE — Développeur Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101820;
+    --blueprint:#15283f;
+    --blueprint-line:#3e7cb1;
+    --blueprint-line-soft:rgba(62,124,177,0.35);
+    --paper:#f4f5f1;
+    --paper-line:#d8dcd3;
+    --graphite:#2b3138;
+    --graphite-soft:#5b6470;
+    --stamp:#a8452f;
+    --stamp-soft:rgba(168,69,47,0.12);
+    --white:#ffffff;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--graphite);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(244,245,241,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-inner{
+    max-width:1120px;margin:0 auto;padding:16px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;font-size:13px;font-weight:600;
+    letter-spacing:0.06em;color:var(--ink);
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-mark .dot{width:7px;height:7px;background:var(--stamp);border-radius:50%;display:inline-block;}
+  .nav-links{display:flex;gap:28px;font-size:13px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.03em;}
+  .nav-links a{color:var(--graphite-soft);transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:focus-visible, a:focus-visible{outline:2px solid var(--blueprint-line);outline-offset:3px;}
+  @media (max-width:700px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    background:var(--blueprint);
+    color:var(--paper);
+    overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 60px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--blueprint-line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-line-soft) 1px, transparent 1px);
+    background-size:44px 44px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse at 50% 40%, black 40%, transparent 85%);
+  }
+  .hero-corner{
+    position:absolute;width:26px;height:26px;border-color:var(--blueprint-line);border-style:solid;opacity:0.8;
+  }
+  .hero-corner.tl{top:28px;left:28px;border-width:1.5px 0 0 1.5px;}
+  .hero-corner.tr{top:28px;right:28px;border-width:1.5px 1.5px 0 0;}
+  .hero-corner.bl{bottom:28px;left:28px;border-width:0 0 1.5px 1.5px;}
+  .hero-corner.br{bottom:28px;right:28px;border-width:0 1.5px 1.5px 0;}
+  .hero-inner{position:relative;z-index:2;}
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;
+    color:var(--blueprint-line);text-transform:uppercase;margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-eyebrow .rule{width:36px;height:1px;background:var(--blueprint-line);display:inline-block;}
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-0.01em;
+    max-width:900px;
+  }
+  .hero h1 span{color:var(--blueprint-line);}
+  .hero-sub{
+    margin-top:22px;font-size:clamp(15px,1.8vw,19px);color:#c3ccd6;max-width:560px;
+    font-weight:400;
+  }
+  .hero-meta{
+    margin-top:52px;display:flex;flex-wrap:wrap;gap:36px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8fa1b3;
+    border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;max-width:700px;
+  }
+  .hero-meta div span{display:block;color:#c3ccd6;font-size:13px;margin-top:4px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .sec-head{margin-bottom:48px;}
+  .sec-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;
+    color:var(--blueprint-line);text-transform:uppercase;margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-tag .num{color:var(--stamp);}
+  .sec-head h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:clamp(26px,3.4vw,38px);color:var(--ink);letter-spacing:-0.01em;
+  }
+
+  /* ---------- PROFIL ---------- */
+  .profil{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start;}
+  .profil-badge{
+    width:120px;height:120px;border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;
+    position:relative;color:var(--ink);
+  }
+  .profil-badge::after{
+    content:"ARCH. LOGICIELLE";position:absolute;bottom:-28px;left:0;right:0;
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.1em;
+    text-align:center;color:var(--graphite-soft);
+  }
+  .profil-text p{font-size:16px;color:var(--graphite);max-width:560px;}
+  .profil-text p + p{margin-top:16px;}
+  @media (max-width:760px){.profil{grid-template-columns:1fr;}.profil-badge{margin-bottom:20px;}}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{position:relative;padding-left:28px;border-left:1.5px solid var(--paper-line);}
+  .tl-item{position:relative;padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-33.5px;top:4px;
+    width:9px;height:9px;background:var(--paper);border:1.5px solid var(--stamp);border-radius:50%;
+  }
+  .tl-date{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stamp);letter-spacing:0.04em;margin-bottom:6px;}
+  .tl-item h3{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:var(--ink);}
+  .tl-item .role{font-size:13.5px;color:var(--graphite-soft);margin-top:2px;margin-bottom:10px;font-style:italic;}
+  .tl-item ul{padding-left:18px;font-size:15px;color:var(--graphite);}
+  .tl-item ul li{margin-bottom:5px;}
+
+  /* ---------- PROJETS ---------- */
+  .projects{display:flex;flex-direction:column;gap:32px;}
+  .sheet{
+    border:1.5px solid var(--ink);
+    background:var(--white);
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .sheet:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--stamp-soft);}
+  .sheet-top{padding:28px 28px 22px;border-bottom:1px dashed var(--paper-line);}
+  .sheet-kicker{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--graphite-soft);
+    letter-spacing:0.06em;margin-bottom:14px;
+  }
+  .sheet-kicker .status{
+    color:var(--stamp);border:1px solid var(--stamp);padding:2px 8px;
+    text-transform:uppercase;font-size:10.5px;letter-spacing:0.08em;
+  }
+  .sheet-top h3{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .sheet-top .client{font-size:13.5px;color:var(--graphite-soft);margin-bottom:14px;}
+  .sheet-top p{font-size:15px;color:var(--graphite);max-width:640px;}
+  .sheet-features{padding:20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;border-bottom:1px dashed var(--paper-line);}
+  .sheet-features li{font-size:13.5px;color:var(--graphite);list-style:none;position:relative;padding-left:14px;}
+  .sheet-features li::before{content:"—";position:absolute;left:0;color:var(--blueprint-line);}
+  @media (max-width:700px){.sheet-features{grid-template-columns:1fr;}}
+  .sheet-titleblock{
+    display:flex;flex-wrap:wrap;gap:0;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+  }
+  .tb-cell{padding:12px 18px;border-right:1px dashed var(--paper-line);flex:1;min-width:140px;}
+  .tb-cell:last-child{border-right:none;}
+  .tb-cell .k{color:var(--graphite-soft);letter-spacing:0.06em;display:block;margin-bottom:5px;}
+  .tb-cell .v{color:var(--ink);font-size:12.5px;}
+  .sheet-note{
+    padding:12px 28px;background:var(--paper);font-size:12.5px;color:var(--graphite-soft);
+    font-style:italic;border-top:1px dashed var(--paper-line);
+  }
+
+  /* ---------- COMPETENCES ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink);}
+  .skill-col{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:24px 22px;}
+  .skill-col h4{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;
+    color:var(--stamp);text-transform:uppercase;margin-bottom:14px;
+  }
+  .skill-col ul{list-style:none;}
+  .skill-col li{font-size:14.5px;color:var(--graphite);padding:5px 0;border-bottom:1px dotted var(--paper-line);}
+  .skill-col li:last-child{border-bottom:none;}
+
+  /* ---------- FORMATION ---------- */
+  .edu-list{display:flex;flex-direction:column;gap:0;}
+  .edu-item{
+    display:grid;grid-template-columns:160px 1fr;gap:24px;padding:20px 0;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .edu-item:first-child{border-top:1px solid var(--paper-line);}
+  .edu-date{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--stamp);}
+  .edu-item h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--ink);}
+  .edu-item p{font-size:14px;color:var(--graphite-soft);margin-top:3px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background:var(--blueprint);color:var(--paper);padding:80px 0 40px;position:relative;overflow:hidden;
+  }
+  footer::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--blueprint-line-soft) 1px, transparent 1px),linear-gradient(90deg, var(--blueprint-line-soft) 1px, transparent 1px);
+    background-size:44px 44px;opacity:0.25;
+    mask-image:radial-gradient(ellipse at 20% 20%, black 30%, transparent 75%);
+  }
+  .footer-inner{position:relative;z-index:2;}
+  footer .sec-tag{color:var(--blueprint-line);}
+  footer h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:600;max-width:600px;margin-bottom:36px;}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:56px;}
+  .contact-item .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8fa1b3;text-transform:uppercase;margin-bottom:6px;display:block;}
+  .contact-item .v{font-size:15.5px;color:var(--paper);}
+  .contact-item a.v:hover{color:var(--blueprint-line);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.14);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8fa1b3;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .sheet{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span>E. SASSE</div>
+    <nav class="nav-links">
+      <a href="#profil">Profil</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="hero-corner tl"></span><span class="hero-corner tr"></span>
+  <span class="hero-corner bl"></span><span class="hero-corner br"></span>
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow"><span class="rule"></span>Développeur Web — Architecture Logicielle</div>
+    <h1>Elisée Mahoussi <span>SASSE</span></h1>
+    <p class="hero-sub">Je conçois des systèmes web robustes, de la modélisation des données au déploiement en production — ERP métier, plateformes de gestion, authentification centralisée.</p>
+    <div class="hero-meta">
+      <div>Localisation<span>Calavi, Tankpè — Bénin</span></div>
+      <div>Formation<span>Licence Architecture Logicielle, ESGIS</span></div>
+      <div>Langues<span>Français · Anglais (C1)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="wrap profil reveal">
+    <div class="profil-badge">ES</div>
+    <div class="profil-text">
+      <div class="sec-tag"><span class="num">01</span> Profil</div>
+      <p>Titulaire d'une Licence en Architecture Logicielle (ESGIS, Cotonou) et développeur full-stack, je transforme des exigences techniques complexes en livrables concrets et de qualité. Mon approche est structurée : analyse du besoin, modélisation, puis mise en œuvre rigoureuse.</p>
+      <p>Mon expérience couvre le développement d'applications de gestion métier, la conception d'API, et la mise en place de systèmes d'authentification centralisée — toujours avec un souci de sécurité et de maintenabilité du code.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag"><span class="num">02</span> Expérience professionnelle</div>
+      <h2>Stages et missions</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">FÉV. 2026 — MAI 2026</div>
+        <h3>Société Béninoise d'Énergie Électrique (SBEE)</h3>
+        <div class="role">Stage professionnel · Développeur web</div>
+        <ul>
+          <li>Développement de solutions informatiques pour la gestion des services internes.</li>
+          <li>Projet mené en contexte confidentiel — détails non communicables.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">MARS 2025 — JUIN 2025</div>
+        <h3>Espoir Plus Technologie</h3>
+        <div class="role">Stage académique · Développeur fullstack</div>
+        <ul>
+          <li>Développement d'une API de calcul de distance et de temps de trajet entre deux destinations, pour différents moyens de transport.</li>
+          <li>Conception d'une API météo temps réel : température et conditions climatiques d'un lieu donné.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag"><span class="num">03</span> Projets</div>
+      <h2>Réalisations sélectionnées</h2>
+    </div>
+    <div class="projects">
+
+      <article class="sheet">
+        <div class="sheet-top">
+          <div class="sheet-kicker"><span>FEUILLE 01 / PLATEFORME MÉTIER</span><span class="status">En production</span></div>
+          <h3>BTP Master Pro</h3>
+          <div class="client">Plateforme de gestion de chantiers — K.Mazar Groupe (MS-GROUP AFRIQUE)</div>
+          <p>Application full-stack destinée aux entreprises du BTP pour piloter leurs chantiers : suivi des présences, paie automatisée, budgets, avenants et reporting, avec deux niveaux d'accès (Admin, Chef de Chantier).</p>
+        </div>
+        <ul class="sheet-features">
+          <li>9 modules métier interconnectés</li>
+          <li>Paie calculée automatiquement depuis les présences</li>
+          <li>Alertes budgétaires à 80% et 100%</li>
+          <li>Workflow de validation des avenants</li>
+          <li>Notifications temps réel (Pusher/Echo)</li>
+          <li>Génération de rapports PDF (DomPDF)</li>
+        </ul>
+        <div class="sheet-titleblock">
+          <div class="tb-cell"><span class="k">Frontend</span><span class="v">React 18, Vite</span></div>
+          <div class="tb-cell"><span class="k">Backend</span><span class="v">Laravel 11</span></div>
+          <div class="tb-cell"><span class="k">Base de données</span><span class="v">PostgreSQL</span></div>
+          <div class="tb-cell"><span class="k">Déploiement</span><span class="v">Render.com</span></div>
+        </div>
+        <div class="sheet-note">Migration vers un VPS Hostinger (Docker Compose) en préparation.</div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-top">
+          <div class="sheet-kicker"><span>FEUILLE 02 / IDENTITÉ &amp; ACCÈS</span><span class="status">Confidentiel</span></div>
+          <h3>Portail d'authentification unique (SSO)</h3>
+          <div class="client">Contexte professionnel — secteur de l'énergie</div>
+          <p>Conception d'un système d'authentification centralisée permettant de fédérer l'accès à plusieurs applications internes hétérogènes, avec un modèle d'autorisation hybride entre identité globale et permissions fines par application.</p>
+        </div>
+        <ul class="sheet-features">
+          <li>Fédération d'identités multi-applications</li>
+          <li>Authentification via Keycloak</li>
+          <li>Protocoles OAuth 2.0 / OIDC / JWT</li>
+          <li>Intégration Laravel Passport</li>
+        </ul>
+        <div class="sheet-titleblock">
+          <div class="tb-cell"><span class="k">Identité</span><span class="v">Keycloak</span></div>
+          <div class="tb-cell"><span class="k">Backend</span><span class="v">Laravel Passport</span></div>
+          <div class="tb-cell"><span class="k">Protocoles</span><span class="v">OAuth2, OIDC, JWT</span></div>
+        </div>
+        <div class="sheet-note">Projet réalisé en environnement confidentiel — architecture décrite ici sans détails ni captures d'écran.</div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-top">
+          <div class="sheet-kicker"><span>FEUILLE 03 / PROJET ACADÉMIQUE</span><span class="status">Étude de cas</span></div>
+          <h3>Architecture de microservices</h3>
+          <div class="client">Travaux pratiques — 7 services indépendants</div>
+          <p>Conception d'une architecture distribuée composée de sept microservices Laravel indépendants (client, produit, commande, entrepôt, règlement, facture, caisse) communiquant via API REST, derrière une passerelle Traefik sécurisée par Authelia.</p>
+        </div>
+        <ul class="sheet-features">
+          <li>7 microservices Laravel indépendants</li>
+          <li>Communication inter-services via REST</li>
+          <li>Passerelle Traefik + authentification Authelia</li>
+          <li>Tableau de bord de supervision en JavaScript</li>
+        </ul>
+        <div class="sheet-titleblock">
+          <div class="tb-cell"><span class="k">Services</span><span class="v">Laravel (×7)</span></div>
+          <div class="tb-cell"><span class="k">Infrastructure</span><span class="v">Docker, Traefik</span></div>
+          <div class="tb-cell"><span class="k">Sécurité</span><span class="v">Authelia</span></div>
+        </div>
+        <div class="sheet-note">Code source non disponible (perdu) — architecture reconstituée ici à titre descriptif.</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag"><span class="num">04</span> Compétences</div>
+      <h2>Boîte à outils</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Langages</h4>
+        <ul><li>PHP</li><li>Python</li><li>JavaScript</li><li>C</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Frameworks &amp; librairies</h4>
+        <ul><li>Laravel</li><li>React.js</li><li>Node.js / Express.js</li><li>Flutter</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Outils &amp; infrastructure</h4>
+        <ul><li>Docker &amp; Docker Compose</li><li>Traefik</li><li>PostgreSQL / MySQL</li><li>Git / GitHub</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Savoir-être</h4>
+        <ul><li>Sens des responsabilités</li><li>Travail en équipe</li><li>Gestion du temps</li><li>Curiosité intellectuelle</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag"><span class="num">05</span> Formation</div>
+      <h2>Parcours académique</h2>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-date">2022 — 2025</div>
+        <div>
+          <h3>Licence Architecture Logicielle</h3>
+          <p>ESGIS Bénin — Cotonou</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-date">2021 — 2022</div>
+        <div>
+          <h3>Baccalauréat Série D</h3>
+          <p>Collège Catholique Père Planque — Cotonou</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-inner reveal">
+    <div class="sec-tag"><span class="num">06</span> Contact</div>
+    <h2>Disponible pour un stage ou un poste à temps plein.</h2>
+    <div class="contact-grid">
+      <div class="contact-item"><span class="k">Téléphone</span><a class="v" href="tel:0191641681">01 91 64 16 81</a></div>
+      <div class="contact-item"><span class="k">Email</span><a class="v" href="mailto:colomban287@gmail.com">colomban287@gmail.com</a></div>
+      <div class="contact-item"><span class="k">GitHub</span><a class="v" href="https://github.com/sasse853" target="_blank" rel="noopener">github.com/sasse853</a></div>
+      <div class="contact-item"><span class="k">Localisation</span><span class="v">Calavi, Tankpè — Bénin</span></div>
+    </div>
+    <div class="footer-bottom">
+      <span>ELISÉE MAHOUSSI SASSE — PORTFOLIO</span>
+      <span id="year-mark"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year-mark').textContent = 'MIS À JOUR — ' + new Date().getFullYear();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
